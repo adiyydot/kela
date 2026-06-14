@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Kelaaaaaaaaaaa 🎉</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastelPink: '#FFF0F5',
+                        pastelLilac: '#E8DEF8',
+                        softLavender: '#F3E8FF',
+                        sweetPink: '#FFB6C1',
+                        accentPurple: '#8B5CF6',
+                        darkPurple: '#4C1D95',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .floating-heart {
+            position: absolute;
+            animation: floatUp 4s ease-in-out infinite;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .retro-photo-frame {
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .retro-photo-frame:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.25);
+        }
+        
+        /* Animasi api lilin bergoyang alami */
+        .flame {
+            animation: flicker 0.6s infinite alternate;
+            transform-origin: center bottom;
+            filter: drop-shadow(0 0 12px rgba(255,140,0,0.8));
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1.5deg) skewX(-1.5deg); }
+            100% { transform: scale(1.1) rotate(2deg) skewX(2deg); }
+        }
+        
+        /* Animasi pendar cahaya lilin */
+        .halo {
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { r: 18px; opacity: 0.25; }
+            100% { r: 28px; opacity: 0.45; }
+        }
+        
+        /* Asap Lilin setelah mati */
+        .smoke {
+            opacity: 0;
+            transform-origin: center bottom;
+        }
+        .smoke-active {
+            animation: smokeRise 2s ease-out forwards;
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translateY(0) scale(1); filter: blur(1px); }
+            50% { opacity: 0.5; transform: translateY(-30px) translateX(-10px) scale(1.5); filter: blur(3px); }
+            100% { opacity: 0; transform: translateY(-70px) translateX(5px) scale(2); filter: blur(6px); }
+        }
+
+        /* Animasi guncang layar (Shake Effect) untuk tombol spam gedor */
+        .shake-screen {
+            animation: guncang 0.4s ease-in-out;
+        }
+        @keyframes guncang {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-4px, 2px) rotate(-1deg); }
+            20%, 40%, 60%, 80% { transform: translate(4px, -2px) rotate(1deg); }
+        }
+
+        /* Floating Chat Bubble Spam */
+        .spam-bubble {
+            position: fixed;
+            animation: flyUp 1.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+        @keyframes flyUp {
+            0% { transform: translateY(100px) scale(0.8); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-300px) scale(1.1); opacity: 0; }
+        }
+    </style>
+</head>
+<body id="body-container" class="bg-pastelPink text-gray-800 font-sans selection:bg-pastelLilac selection:text-darkPurple overflow-x-hidden min-h-screen relative">
+
+    <!-- Welcome Gate (Menghindari Pemblokiran Autoplay Musik oleh Browser HP) -->
+    <div id="welcome-gate" class="fixed inset-0 bg-gradient-to-br from-pastelPink via-softLavender to-pastelLilac z-50 flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
+        <div class="absolute w-72 h-72 bg-sweetPink/30 rounded-full blur-3xl opacity-60"></div>
+        <div class="bg-white/80 backdrop-blur-md p-8 md:p-10 rounded-3xl border border-pink-100 shadow-2xl max-w-sm w-full relative z-10 space-y-6 transform scale-100 transition-transform">
+            <div class="text-6xl animate-bounce">💌</div>
+            <div class="space-y-2">
+                <h2 class="text-2xl font-extrabold text-gray-950">Haii Kelaa! ✨</h2>
+                <p class="text-sm text-gray-500 leading-relaxed font-medium">ada surat n kuis yang spesial bwt km yang baru aja 16 taun nii, buka dong kelaa!</p>
+            </div>
+            <button onclick="unlockWebsite()" class="w-full bg-accentPurple text-white py-4 rounded-2xl font-bold hover:bg-opacity-90 active:scale-95 transition-all shadow-lg shadow-purple-200 flex items-center justify-center space-x-2">
+                <span>Buka Surat & Musik 🎵</span>
+            </button>
+            <p class="text-[10px] text-gray-400 font-medium">lagunya pake ini yakk: #Eeeaa - Coboy Junior 🧁🐜</p>
+        </div>
+    </div>
+
+    <!-- Canvas untuk Efek Confetti -->
+    <canvas id="confetti" class="confetti-canvas"></canvas>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- AUDIO ELEMENT -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="ssstik.io_1781238520059 (1).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Player Indicator (Interactive Button) -->
+    <button onclick="toggleMusic()" id="music-btn" class="fixed bottom-6 right-6 z-40 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-full shadow-lg border border-purple-100 flex items-center space-x-3 hover:scale-105 transition-all">
+        <div class="flex space-x-1 items-end h-4" id="wave-bars">
+            <span class="w-1 bg-accentPurple rounded-full h-3"></span>
+            <span class="w-1 bg-accentPurple rounded-full h-4"></span>
+            <span class="w-1 bg-accentPurple rounded-full h-2"></span>
+            <span class="w-1 bg-accentPurple rounded-full h-3.5"></span>
+        </div>
+        <span id="music-status-text" class="text-xs font-semibold tracking-wide text-gray-600">#Eeeaa 🎵</span>
+    </button>
+
+    <!-- Header / Navbar -->
+    <nav class="max-w-4xl mx-auto px-6 py-6 flex justify-between items-center relative z-10">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl">🧸</span>
+            <span class="font-extrabold text-lg tracking-tight text-accentPurple">buat kelaa.</span>
+        </div>
+        <span class="bg-white/80 backdrop-blur-sm border border-pink-100 px-4 py-1.5 rounded-full text-xs font-bold text-accentPurple shadow-sm">
+            📅 15 Juni • 16th Birthday
+        </span>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="max-w-3xl mx-auto px-6 pb-24 relative z-10 opacity-30 blur-sm transition-all duration-700">
+
+        <!-- 1. Foto Utama Kela (1:1) -->
+        <section class="flex flex-col items-center text-center pt-8 pb-12">
+            <div class="retro-photo-frame bg-white p-4 pb-12 rounded-3xl max-w-sm w-full border border-pink-100 transform -rotate-2 mb-8 relative">
+                <!-- Frame Foto 1:1 -->
+                <div class="aspect-square w-full rounded-2xl overflow-hidden bg-purple-50 relative" id="photo-container">
+                    <img src="https://i.imgur.com/GcMtM4m.jpeg" id="kela-photo" alt="[Foto Kela]" class="w-full h-full object-cover block" onerror="handleImageError(this)">
+                    <span class="absolute top-3 left-3 bg-black/40 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full">
+                        ✨ ini kecannnn😝
+                    </span>
+                </div>
+                <!-- Polaroid Note style text -->
+                <div class="mt-6 text-center">
+                    <p class="font-bold text-gray-700 text-lg leading-relaxed font-serif tracking-wider">Keyla Aizah Puteri 🎈</p>
+                    <p class="text-xs text-accentPurple font-semibold tracking-widest mt-1 uppercase">"Sweet Sixteen"</p>
+                </div>
+                <div class="absolute -top-3 -right-3 text-4xl transform rotate-12">👑</div>
+            </div>
+
+            <div class="space-y-4">
+                <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">
+                    Met Ultah, <span class="text-transparent bg-clip-text bg-gradient-to-r from-accentPurple to-pink-500">Kelaa! 🥳🎉</span>
+                </h1>
+                <p class="text-sm text-gray-500 font-medium max-w-md mx-auto">
+                    Scroll ke bawah pelan pelan yak kel, ada sesuatu yang khusus dibikin spesial buat nemenin hari lahir kamu yang ke-16 ini nii!! 
+                </p>
+            </div>
+        </section>
+
+        <!-- FITUR UTAMA: Kue & Lilin Super Duper Gede & Lucu -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl border border-pink-100 p-8 text-center my-12 shadow-xl space-y-6 relative overflow-hidden">
+            <div class="absolute top-3 left-3 text-3xl animate-bounce" style="animation-duration: 2s">🍰</div>
+            <div class="absolute top-3 right-3 text-3xl animate-bounce" style="animation-duration: 2.5s">🍒</div>
+            
+            <h3 class="text-2xl font-black text-gray-950 tracking-tight">kue ulang tahun khusus kelaaa! 🎂</h3>
+            <p class="text-xs text-gray-500 font-medium">yuk tiup lilin iniii kell! caranya, ketuk bagian api lilinnya yakk! 🌬️💖</p>
+            
+            <div class="flex justify-center py-6 relative">
+                <!-- Lilin Raksasa & Kue Mega SVG -->
+                <div class="relative cursor-pointer select-none transition-transform active:scale-95" onclick="blowCandle()">
+                    <svg viewBox="0 0 200 240" class="w-56 h-64 md:w-64 md:h-72 drop-shadow-lg">
+                        <!-- Glow Aura Lilin (Halo Effect) -->
+                        <circle id="candle-halo" class="halo" cx="100" cy="35" r="22" fill="#FFA500" opacity="0.3" />
+                        
+                        <!-- Flame (Api Lilin Goyang) -->
+                        <path id="candle-flame" class="flame" d="M100,10 C108,10 112,24 100,38 C88,24 92,10 100,10 Z" fill="url(#flameGradient)" />
+                        <path id="candle-flame-core" class="flame" d="M100,18 C104,18 106,26 100,34 C94,26 96,18 100,18 Z" fill="#FFE4B5" />
+                        
+                        <!-- Asap Lilin (Setelah tiup) -->
+                        <path id="candle-smoke" class="smoke" d="M96,40 C94,25 106,20 98,5 C95,10 102,15 100,40" stroke="#CCCCCC" stroke-width="3" fill="none" stroke-linecap="round" />
+                        
+                        <!-- Wick (Sumbu Lilin) -->
+                        <line x1="100" y1="36" x2="100" y2="48" stroke="#333" stroke-width="3" stroke-linecap="round" />
+                        
+                        <!-- Giant Candle Body -->
+                        <rect x="94" y="48" width="12" height="60" rx="4" fill="#6750A4" />
+                        <!-- Strip Lilin Pastel -->
+                        <path d="M94,60 L106,52" stroke="#FFD1DC" stroke-width="3" />
+                        <path d="M94,76 L106,68" stroke="#FFD1DC" stroke-width="3" />
+                        <path d="M94,92 L106,84" stroke="#FFD1DC" stroke-width="3" />
+                        
+                        <!-- 3-Tier Birthday Cake -->
+                        <!-- Tier 1 (Atas) -->
+                        <rect x="70" y="105" width="60" height="30" rx="8" fill="#FFF0F5" />
+                        <rect x="70" y="115" width="60" height="6" fill="#FFB6C1" />
+                        <!-- Cream Drips Tier 1 -->
+                        <path d="M70,111 Q75,117 80,111 Q85,117 90,111 Q95,117 100,111 Q105,117 110,111 Q115,117 120,111 Q125,117 130,111" fill="none" stroke="#FFD1DC" stroke-width="4" stroke-linecap="round" />
+                        
+                        <!-- Tier 2 (Tengah) -->
+                        <rect x="50" y="133" width="100" height="40" rx="10" fill="#E8DEF8" />
+                        <rect x="50" y="148" width="100" height="8" fill="#6750A4" />
+                        <!-- Cream Drips Tier 2 -->
+                        <path d="M50,141 Q60,150 70,141 Q80,150 90,141 Q100,150 110,141 Q120,150 130,141 Q140,150 150,141" fill="none" stroke="#F3E8FF" stroke-width="5" stroke-linecap="round" />
+                        
+                        <!-- Tier 3 (Bawah) -->
+                        <rect x="30" y="171" width="140" height="50" rx="12" fill="#FEF7E0" />
+                        <rect x="30" y="191" width="140" height="10" fill="#E6F4EA" />
+                        <!-- Cream Drips Tier 3 -->
+                        <path d="M30,181 Q44,192 58,181 Q72,192 86,181 Q100,192 114,181 Q128,192 142,181 Q156,192 170,181" fill="none" stroke="#FFF7C2" stroke-width="6" stroke-linecap="round" />
+                        
+                        <!-- Strawberry and Cherries Decoration -->
+                        <circle cx="100" cy="101" r="5" fill="#FF3B30" /> <!-- Strawberry top center -->
+                        <circle cx="78" cy="129" r="4" fill="#FF2D55" />
+                        <circle cx="122" cy="129" r="4" fill="#FF2D55" />
+                        <circle cx="58" cy="167" r="4" fill="#FF2D55" />
+                        <circle cx="142" cy="167" r="4" fill="#FF2D55" />
+                        
+                        <!-- Cake Base Plate -->
+                        <ellipse cx="100" cy="223" rx="80" ry="12" fill="#E5E7EB" />
+                        <ellipse cx="100" cy="219" rx="75" ry="9" fill="#F9FAFB" />
+                        
+                        <!-- Gradients definition -->
+                        <defs>
+                            <linearGradient id="flameGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FF4500" />
+                                <stop offset="50%" stop-color="#FF8C00" />
+                                <stop offset="100%" stop-color="#FFD700" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <!-- Floating tip box -->
+                    <span id="candle-tip" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accentPurple text-white text-[10px] px-3 py-1 rounded-full font-bold animate-bounce shadow">pencet apinya! 🔥</span>
+                </div>
+            </div>
+            
+            <p id="candle-message" class="text-sm font-extrabold text-accentPurple italic min-h-[24px]">"lilin masi nyala niee nunggu ditiup..."</p>
+        </section>
+
+        <!-- 2. Ucapan Tulus dari Adit -->
+        <section class="bg-white/90 backdrop-blur-md rounded-3xl border border-pink-100 p-8 md:p-10 shadow-xl space-y-6 relative overflow-hidden my-12">
+            <!-- Decorative Ribbon -->
+            <div class="absolute top-0 right-0 bg-gradient-to-bl from-sweetPink to-accentPurple text-white px-8 py-1.5 transform rotate-45 translate-x-8 translate-y-4 text-[10px] font-bold tracking-widest uppercase">
+                Tulus bgt
+            </div>
+            
+            <div class="flex items-center space-x-3 text-accentPurple">
+                <span class="text-2xl">💌</span>
+                <h2 class="text-lg font-extrabold tracking-wide uppercase">Pesan buat Kela</h2>
+            </div>
+
+            <!-- Letter Content -->
+            <div class="text-gray-700 leading-relaxed space-y-5 font-medium text-base">
+                <p>
+                    ak ngga jago bikin ucapan ultah..., but ada satu hal yang ak syukuri bgt saat ak masuk SMA yaituuuu bisa kenal kamuu
+                </p>
+                <p>
+                    makasii uda buat smw cerita, candaan, keluhan, n waktu yang kita lewatinn kerasa seruuu bgtt. Maybe buat beberapa orang itu hal kecill, tapi buat ak banyak momen yg gabakal aku lupainn 🥺
+                </p>
+                <p>
+                    semoga hari hari saat kamu uda 16 taun jadi lebih baikk buat km yaaa. Dan semoga kamu selalu inget kalo masii banyak orang yang peduli bgtt sm kamuu. <span class="text-accentPurple font-bold">(kaya ak 😝)</span>
+                </p>
+                <p class="font-bold text-gray-900 text-lg">
+                    bahagia teruss kelaa.
+                </p>
+                <p>
+                    soalnya dunia uda beruntung bgtt bisa punya kamu, dan ak juga beruntung kalii bisa kenal n deket sm kamuu
+                </p>
+                <p class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-accentPurple to-pink-500 pt-2">
+                    hbd kelaaaaaaaaaaa 🍰🎈✨
+                </p>
+            </div>
+
+            <div class="pt-6 border-t border-purple-50 flex justify-between items-center text-xs text-gray-400">
+                <span>Dari: adiy culers🥶</span>
+                <span>Untuk: kela demit🙀</span>
+            </div>
+        </section>
+
+        <!-- FITUR RAMALAN: Mesin Ramalan Gaje Kela -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl border border-pink-100 p-8 my-12 shadow-xl text-center space-y-6">
+            <div class="text-4xl animate-spin" style="animation-duration: 4s">🔮</div>
+            <h3 class="text-xl font-extrabold text-gray-950">Ramalan Gaje Kela Hari Ini! 🪐</h3>
+            <p class="text-xs text-gray-500">km kepo gakk sama ramalan hidup kamu hari niii? coba pencet tombol di bawah yakk kel! bisa dipencet berkali-kali kok kell, ada banyakkk😆</p>
+            
+            <div class="bg-pastelPink/40 rounded-2xl p-5 border border-pink-50 min-h-[90px] flex items-center justify-center">
+                <p id="prediction-text" class="text-sm font-semibold text-accentPurple leading-relaxed italic">"silakan pencet tombol ramal dulu dongg..."</p>
+            </div>
+
+            <button onclick="getFortune()" class="w-full bg-sweetPink text-white py-3.5 rounded-xl text-xs font-extrabold hover:bg-opacity-95 transition-all shadow-md shadow-pink-100 transform active:scale-95">
+                🔮 ramal aku dong diyyt!
+            </button>
+        </section>
+
+        <!-- FITUR SPAM: Tombol Gedor Gabut Mode -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl border border-pink-100 p-8 my-12 shadow-xl text-center space-y-6">
+            <div class="text-4xl animate-bounce">📲</div>
+            <h3 class="text-xl font-extrabold text-gray-950">tombol spam gedorr aditt🤪</h3>
+            <p class="text-xs text-gray-500 font-medium">pencet berkali-kali kell, nanti layarnya bakal kaya ngelekk, n kalo bisa bacain tu balon teks kecil kecil ituee🧐🧐</p>
+            
+            <button onclick="gedorAdit(event)" class="w-full bg-accentPurple text-white py-4 rounded-2xl font-black text-sm tracking-widest hover:bg-opacity-95 active:scale-95 transition-all shadow-lg shadow-purple-200 uppercase">
+                ⚡ GEDOR ADIT! (PING)
+            </button>
+        </section>
+
+        <!-- 3. Kuis Kompak (Interactive Friend Quiz) -->
+        <section class="bg-white rounded-3xl border border-pink-100 shadow-xl p-6 md:p-10 my-12 relative">
+            <div class="text-center space-y-3 mb-8">
+                <span class="text-4xl">🎮</span>
+                <h2 class="text-2xl font-extrabold text-gray-900">ada kuis random nii buat tw seberapa deket siee kita niee?!!😳</h2>
+                <p class="text-xs text-gray-500 max-w-sm mx-auto font-medium">gausa takut salah kel, kuis ini dibuat khusus buat buktiin ke gaje an dan kejametan kita niiie!🤨</p>
+            </div>
+
+            <div id="quiz-container" class="min-h-[280px] flex flex-col justify-between">
+                <!-- Question View -->
+                <div id="quiz-content" class="space-y-6">
+                    <div class="flex justify-between items-center text-xs text-accentPurple font-bold tracking-wider uppercase">
+                        <span>Kuis Spesial Kela</span>
+                        <span id="quiz-progress">1 dari 3</span>
+                    </div>
+                    <h3 id="quiz-question" class="text-lg md:text-xl font-bold text-gray-800">...</h3>
+                    <div class="grid grid-cols-1 gap-3 pt-2" id="quiz-options">
+                        <!-- Options generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Result View -->
+                <div id="quiz-result" class="hidden text-center space-y-6 py-6">
+                    <div class="text-6xl animate-bounce">🎁🎟️</div>
+                    <h3 class="text-2xl font-extrabold text-gray-900">Selamat Kela! Kamu Lulus Kuisnya! 🥳</h3>
+                    <p class="text-gray-600 text-sm max-w-sm mx-auto">karena kamu sukses menjawab semua pertanyaan gaje ini dengan sangat luar biasa, kamu berhak mendapatkan hadiah voucher eksklusif ini!</p>
+                    
+                    <!-- Voucher Box -->
+                    <div class="bg-gradient-to-r from-softLavender to-pastelPink border-2 border-dashed border-accentPurple rounded-3xl p-6 text-left my-6 relative overflow-hidden shadow-md max-w-md mx-auto">
+                        <div class="absolute top-2 right-2 text-4xl opacity-10">🏃‍♂️💨</div>
+                        <span class="text-[10px] font-extrabold uppercase text-accentPurple tracking-widest bg-white px-2.5 py-1 rounded-full shadow-sm">🎫 Kado Spesial Adit</span>
+                        <h4 class="text-xl font-black text-gray-800 mt-3">"Kela bisa ngajak adit lari sepuasnyaa😤"</h4>
+                        <p class="text-xs text-gray-500 mt-2 font-medium">Berlaku selamanya tanpa ada masa kedaluwarsa. Tunjukkan screenshot voucher ini ke Adit buat penukaran langsung!</p>
+                        <div class="mt-5 flex justify-between items-center text-[9px] text-gray-400 font-bold">
+                            <span>KODE VOUCHER: LARISAMAADITSEPUASNYA</span>
+                            <span>Status: Aktif</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 italic">"gak boleh nolak yak kel, kan uda dapet vouchernya! 😝"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-12 text-gray-400 text-xs space-y-2">
+            <p>Dibuat khusus dengan ketikan penuh ketulusan oleh Adit.</p>
+            <p>© 2026 Kela's Sweet Sixteen Birthday Page • Diiringi lagu "#Eeeaa" - Coboy Junior 🧁🐜</p>
+        </footer>
+
+    </main>
+
+    <!-- Custom Alert Modal untuk Jawaban Benar -->
+    <div id="alert-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl text-center transform scale-95 transition-transform duration-300">
+            <div class="text-5xl mb-3">✅✨</div>
+            <h4 class="text-lg font-extrabold text-gray-900" id="alert-title">Bener Banget!</h4>
+            <p class="text-xs text-gray-600 mt-2 leading-relaxed font-medium" id="alert-message">...</p>
+            <button onclick="closeAlert()" class="mt-4 w-full bg-accentPurple text-white py-2.5 rounded-xl text-xs font-bold hover:bg-opacity-90 transition-all shadow">
+                Lanjut Kuis ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Logika Website -->
+    <script>
+        // --- 1. DETEKTOR FOTO ---
+        function handleImageError(img) {
+            console.log("Foto gagal dimuat.");
+        }
+
+        // --- 2. SCRIPT AUDIO BACKGROUND PLAYER ---
+        const bgMusic = document.getElementById('bg-music');
+        let isMusicPlaying = false;
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                updateWaveAnimation(true);
+                document.getElementById('music-status-text').innerText = "#Eeeaa 🎵";
+            }).catch(err => {
+                console.log("Pemutaran musik ditangguhkan oleh sistem browser HP.");
+                document.getElementById('music-status-text').innerText = "Ketuk untuk Putar 🎵";
+                updateWaveAnimation(false);
+            });
+        }
+
+        function toggleMusic() {
+            const musicStatusText = document.getElementById('music-status-text');
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                musicStatusText.innerText = "#Eeeaa nya brenti 🔇";
+                updateWaveAnimation(false);
+            } else {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicStatusText.innerText = "#Eeeaa 🎵";
+                    updateWaveAnimation(true);
+                }).catch(err => {
+                    musicStatusText.innerText = "Gagal memuat MP3 ⚠️";
+                });
+            }
+        }
+
+        // --- 3. UNLOCK WEBSITE ---
+        function unlockWebsite() {
+            const gate = document.getElementById('welcome-gate');
+            gate.classList.add('opacity-0', 'pointer-events-none');
+            
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.remove('opacity-30', 'blur-sm');
+
+            playMusic();
+            triggerConfetti();
+        }
+
+        // --- 4. SELEBRASI TIUP LILIN INTERAKTIF SUPER MERIAH ---
+        let candleBlown = false;
+        function blowCandle() {
+            if (!candleBlown) {
+                // Padamkan api dan pancaran sinarnya
+                document.getElementById('candle-flame').style.display = 'none';
+                document.getElementById('candle-flame-core').style.display = 'none';
+                document.getElementById('candle-halo').style.display = 'none';
+                document.getElementById('candle-tip').style.display = 'none';
+                
+                // Nyalakan efek asap naik
+                document.getElementById('candle-smoke').classList.add('smoke-active');
+                
+                // Update Pesan Lucu
+                document.getElementById('candle-message').innerHTML = "✨ YEYYY! lilinnya uda padem! selamat tiup lilin kelaaa! 🎉🎂🥳";
+                candleBlown = true;
+                
+                // MENTRIGGER HUJAN CONFETTI BERUNTUN (5x Ledakan Beruntun)
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        triggerConfetti();
+                        createSparklingBursts();
+                    }, i * 500);
+                }
+
+                if (navigator.vibrate) {
+                    navigator.vibrate([150, 100, 150]);
+                }
+            }
+        }
+
+        // Fungsi membuat ledakan emoji meluncur ke atas
+        function createSparklingBursts() {
+            const container = document.getElementById('hearts-container');
+            const emojis = ['🎉', '🎂', '🥳', '🧁', '⭐', '🎈', '💖'];
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-heart text-2xl';
+                element.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                element.style.left = (Math.random() * 80 + 10) + 'vw';
+                element.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                container.appendChild(element);
+                setTimeout(() => element.remove(), 3500);
+            }
+        }
+
+        // --- 5. FUN FEATURE: MESIN RAMALAN GAJE KELA ---
+        const fortunes = [
+            "hari ini n seterusnya dunia tuh beruntung bgt punya orang se asik, segemes, secantik, dan sebaik km kelll. kehadiran km itu bener bener berharga dan selalu bisa bikin suasana di sekitar km tuh jadi jauh lebih hidup n berwarnaaa. Di umur yang ke-16 inii, tetep jadi kela yang apa adanya yaaa😆 , semoga hari hari kamu kedepan selalu penuh dengan hal baikk dan bahagia terus kell🫣🫣",
+            "di umur 16 taun ini, km bakal tetep jadi versi terbaik dari diri km sendiriii, kamu itu hebat, baik, cantik lagi, dan selalu jadi alesan kenapa hari hari yang biasa jadi bisa berubah jadi momen momen yang gabakal bisa dilupainn😆😆",
+            "mumpung lagi hari lahir km, tingkat gengsii kamuu harus diturunkan 100%.buruan iyain ajakan adit buat pulbar sm km kelll😤😳",
+            "saran dari semesta.... hari ini kamu berhak bgt dapet perlakuan paling SPESIAL seduniaa. eh dan kebetulan, adit uda daftar jadi orang nomer satu yang siap bgtt wujudin ituu🤪",
+            "ak tebak..... hari ini km bakal ketemu seonghyeon... kalo gak ya brati satunya lagi...!?? 🧐 si itu... seongdiy, AHAHA🫨",
+            "ramalan cuaca hati hari ini, dijamin cerah sehariannnn, karna dunia ngerasa beruntung kali punya kela yang lagi ultah ke-16🥳🤩"
+        ];
+
+        function getFortune() {
+            triggerConfetti();
+            const textEl = document.getElementById('prediction-text');
+            textEl.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+                textEl.innerText = randomFortune;
+                textEl.classList.remove('scale-95', 'opacity-0');
+            }, 300);
+        }
+
+        // --- 6. FUN FEATURE: SPAM GEDOR ADIT ---
+        const spamMessages = [
+            "P", "MARKLEEEEEE", "WOIK", "KELAAA", "HAH", "SEONGDIY", "SEONGHYEON", "SUNGHOONNN", "BITIES", "CORTIS"
+        ];
+
+        function gedorAdit(event) {
+            // Getarkan Layar
+            const body = document.getElementById('body-container');
+            body.classList.add('shake-screen');
+            setTimeout(() => body.classList.remove('shake-screen'), 400);
+
+            // Munculkan chat bubble melayang ke atas
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const bubble = document.createElement('div');
+                    bubble.className = "spam-bubble bg-accentPurple text-white px-4 py-2 rounded-2xl shadow-md text-xs font-black tracking-wide";
+                    bubble.innerText = spamMessages[Math.floor(Math.random() * spamMessages.length)];
+                    bubble.style.left = (Math.random() * 70 + 10) + 'vw';
+                    bubble.style.bottom = "10vh";
+                    bubble.style.animationDuration = "1.5s";
+                    container.appendChild(bubble);
+                    setTimeout(() => bubble.remove(), 1600);
+                }, i * 80);
+            }
+        }
+
+        // --- 7. ANIMASI CONFETTI & HEARTS ---
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let confetti = [];
+        const confettiCount = 100;
+        const colors = ['#8B5CF6', '#FFB6C1', '#F3E8FF', '#FFC107', '#0F9D58'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 3 + 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 4 - 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.y += this.speed;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initConfetti() {
+            confetti = [];
+            for (let i = 0; i < confettiCount; i++) {
+                confetti.push(new ConfettiParticle());
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach((p) => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        function triggerConfetti() {
+            initConfetti();
+        }
+
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartEmojis = ['💖', '✨', '🧸', '🤍', '🌸'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart text-xl';
+                heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 600);
+        }
+
+        window.onload = function() {
+            initConfetti();
+            animateConfetti();
+            createHearts();
+        };
+
+        // --- 8. DATA KUIS KOMPAK ---
+        const quizQuestions = [
+            {
+                question: "km tw nggaa, awal kita deket tu gegara apasiee? 🧐🧐",
+                options: [
+                    { text: "Motor kamu", response: "Wkwkwk ini juga sih, tapi ada tragedi yang lebih melegenda..." },
+                    { text: "Kela gabisa standar 2 motor", response: "Nah ini dia! Tragedi standar dua motor yang melegenda bawa berkah!" },
+                    { text: "Ditolongin std 2 sama aditt 😝", response: "gentleman bgt kan aku tuu waktu nolongin kamu dulu? 😎" },
+                    { text: "Semua bener", response: "bener semua donk! Takdir emank lucu,bisa bisanya berawal dari standar motor!" }
+                ]
+            },
+            {
+                question: "Kalo Adit ngajak Kela ngobrol, Kela jawabnya apaa siee??",
+                options: [
+                    { text: "apasih", response: "singkat padat dan sangat.. gajj..gemess..yak kel...🧐" },
+                    { text: "gaje", response: "gaje gaje gini tapi kamu tetep seneng dengerin yekan? 😝" },
+                    { text: "hah", response: "biasanya pas pulang bareng tu, hah hah🙄,bolongin aja tu helm..😝" },
+                    { text: "bener smw, karna kela emank gaje", response: "bener semua! emank kela tu definisi orank ter..gaje tapi ter..gemes!😈" }
+                ]
+            },
+            {
+                question: "abis jawab semua pertanyaan tadi, hal yang paling kamu syukuri setelah masuk SAGO itu apa yakk??🧐🧐",
+                options: [
+                    { text: "ketemu aku", response: "Ih manis bgt! samaan kita, aku juga bersyukur bgt ketemu kamu." },
+                    { text: "jadi kenal adit", response: "Kenal cowok sekeren adittt emank sebuah pencapaian hidup yakann kel ehehe😝" },
+                    { text: "bisa deket sm adit", response: "bisa sedekat ini adalah momen terbaik sepanjang SMA siee!!🤯" },
+                    { text: "semua bener, karna emnk bener smw😎", response: "Bener semua la yakk! gausa dipikir pusing, yang penting kita sedeket sekarang😚😚" }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function loadQuestion() {
+            const currentQ = quizQuestions[currentQuestionIndex];
+            document.getElementById('quiz-question').innerText = currentQ.question;
+            document.getElementById('quiz-progress').innerText = `${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentQ.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-5 py-3.5 rounded-xl border border-pink-200 bg-white hover:border-accentPurple hover:bg-pastelLilac/30 font-semibold text-sm transition-all text-gray-700 flex justify-between items-center group shadow-sm";
+                btn.innerHTML = `<span>${option.text}</span> <span class="opacity-0 group-hover:opacity-100 transition-opacity text-accentPurple">✨</span>`;
+                btn.onclick = () => selectOption(option.response);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(responseText) {
+            triggerConfetti();
+            showAlertModal(responseText);
+        }
+
+        function showAlertModal(message) {
+            const modal = document.getElementById('alert-modal');
+            document.getElementById('alert-message').innerText = message;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+        }
+
+        function closeAlert() {
+            const modal = document.getElementById('alert-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            triggerConfetti();
+        }
+
+        function updateWaveAnimation(play) {
+            const waveBars = document.getElementById('wave-bars').children;
+            for (let bar of waveBars) {
+                if (play) {
+                    bar.classList.add('animate-bounce');
+                } else {
+                    bar.classList.remove('animate-bounce');
+                }
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
+
+```
